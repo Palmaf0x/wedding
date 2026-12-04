@@ -17,7 +17,7 @@ function validate(body) {
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Method not allowed." });
+    return res.status(405).json({ error: "Méthode non autorisée." });
   }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
@@ -45,6 +45,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("RSVP forward failed:", err);
-    return res.status(502).json({ error: "We couldn't save your RSVP." });
+    return res.status(502).json({ error: "Impossible d'enregistrer votre réponse." });
   }
 }

@@ -1,70 +1,75 @@
 /*
- * content.js: every word, date and photo on the site lives here.
+ * content.js: every word, date, phone number and photo on the site lives here.
  * To update the site, edit this file, commit, and push. You never need to touch the HTML.
- * Anything in [BRACKETS] is a placeholder waiting for real details.
+ * Anything in [CROCHETS] is a placeholder waiting for real details.
  */
 window.WEDDING = {
   couple: {
-    partner1: "[Partner One]",
-    partner2: "[Partner Two]",
-    hashtag: "#[OurHashtag]",
+    partner1: "[Prénom 1]",
+    partner2: "[Prénom 2]",
+    hashtag: "#[NotreHashtag]",
   },
 
-  // ISO 8601 with the venue's UTC offset, so the countdown is right for every guest.
-  date: "2027-06-19T15:00:00-04:00",
-  dateLabel: "[Saturday, June 19, 2027]",
-  cityLabel: "[City, Province]",
-  rsvpDeadline: "[May 1, 2027]",
+  // ISO 8601 with the venue's UTC offset (Cameroon = +01:00) so the countdown is right for every guest.
+  date: "2027-06-19T14:00:00+01:00",
+  dateLabel: "[Samedi 19 juin 2027]",
+  cityLabel: "Yaoundé, Cameroun",
+  rsvpDeadline: "[1er mai 2027]",
 
   // Photos: drop files in assets/photos/ and list them here.
   photos: {
     hero: "assets/photos/hero.jpg",
     gallery: [
-      // { src: "assets/photos/IMG-20261203-WA0002.jpg", alt: "Describe the moment" },
+      // { src: "assets/photos/IMG-20261203-WA0002.jpg", alt: "Décrivez le moment" },
     ],
   },
 
   story: [
-    { year: "[2019]", title: "How we met", text: "[A few sentences about the day you met.]", photo: "" },
-    { year: "[2022]", title: "The first adventure", text: "[A trip, a move, a memory you both love.]", photo: "" },
-    { year: "[2026]", title: "The proposal", text: "[Where, how, and who cried first.]", photo: "" },
+    { year: "[2019]", title: "Notre rencontre", text: "[Quelques phrases sur le jour où vous vous êtes rencontrés.]", photo: "" },
+    { year: "[2022]", title: "Notre première aventure", text: "[Un voyage, un souvenir que vous aimez tous les deux.]", photo: "" },
+    { year: "[2026]", title: "La demande", text: "[Où, comment, et qui a pleuré en premier.]", photo: "" },
   ],
 
-  schedule: [
-    { time: "[2:30 PM]", title: "Guests arrive", place: "[Ceremony venue]" },
-    { time: "[3:00 PM]", title: "Ceremony", place: "[Ceremony venue]" },
-    { time: "[4:00 PM]", title: "Cocktail hour", place: "[Garden terrace]" },
-    { time: "[6:00 PM]", title: "Dinner & speeches", place: "[Reception hall]" },
-    { time: "[8:30 PM]", title: "Dancing", place: "[Reception hall]" },
+  // The two ceremonies the couple asked for. Both take place at the venue below.
+  ceremonies: [
+    { time: "[14h00]", title: "Bénédiction nuptiale", text: "[Détails : salle, arrivée des invités…]" },
+    { time: "[18h00]", title: "Cocktail dînatoire", text: "[Détails : animation, dîner, soirée…]" },
   ],
 
   venue: {
-    name: "[Venue name]",
-    address: "[123 Street Name, City, Province]",
-    // Google Maps > Share > Embed a map > copy only the src="..." URL.
-    mapEmbedUrl: "",
-    notes: "[Parking, shuttle, or transit details.]",
-    hotels: [
-      { name: "[Hotel name]", detail: "[Room block code / distance from venue]", url: "" },
-    ],
+    name: "Prodiges Hôtel",
+    address: "Carrefour Monti, Yaoundé, Cameroun",
+    // The exact pin the couple shared. Used for the "Ouvrir dans Google Maps" button.
+    shareUrl: "https://share.google/LWtVq31PT44wWwgu8",
+    // Text query used for the embedded map, the directions link and Waze.
+    mapQuery: "Prodiges Hôtel, Yaoundé, Cameroun",
+    notes: "[Parking, repères pour trouver l'hôtel, conseils taxi…]",
   },
 
-  dressCode: "[Garden formal: suits and dresses, comfortable shoes for grass.]",
+  lodging: {
+    text: "Des chambres sont disponibles au Prodiges Hôtel pour les invités. Réservez directement auprès de Sandra.",
+    contact: { name: "Sandra (Prodiges Hôtel)", phone: "+237 6 73 47 06 61" },
+  },
+
+  // People to contact for any question about the wedding.
+  contacts: [
+    { name: "Fabrice", phone: "+237 6 94 33 50 20" },
+    { name: "Willy", phone: "+237 6 97 83 15 93" },
+  ],
+
+  dressCode: "Thème : vert émeraude, blanc et or royal. [Précisez la tenue souhaitée.]",
 
   faq: [
-    { q: "Can I bring a plus-one?", a: "[Your invitation lists everyone included. Reach out if you have questions.]" },
-    { q: "Are kids welcome?", a: "[Your answer here.]" },
-    { q: "Is the venue accessible?", a: "[Accessibility details.]" },
-    { q: "What if I have dietary restrictions?", a: "Tell us in the RSVP form and we will take care of it." },
+    { q: "Puis-je venir accompagné(e) ?", a: "[Votre invitation précise les personnes conviées. Contactez-nous en cas de doute.]" },
+    { q: "Les enfants sont-ils les bienvenus ?", a: "[Votre réponse ici.]" },
+    { q: "Où dormir ?", a: "Des chambres sont réservables au Prodiges Hôtel auprès de Sandra (voir la rubrique Hébergement)." },
+    { q: "J'ai des restrictions alimentaires", a: "Indiquez-les dans le formulaire RSVP, nous nous en occuperons." },
   ],
 
   registry: {
-    intro: "[Your presence is the greatest gift. If you wish to celebrate us further, here are a few options.]",
+    intro: "[Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques idées.]",
     links: [
-      { label: "[Registry one]", url: "" },
-      { label: "[Honeymoon fund]", url: "" },
+      // { label: "Liste de mariage", url: "https://..." },
     ],
   },
-
-  contactEmail: "[contact@example.com]",
 };

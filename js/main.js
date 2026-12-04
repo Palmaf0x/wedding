@@ -8,6 +8,18 @@
   const esc = (s = "") =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // "+237 6 73 47 06 61" -> "+237673470661" for tel: links, "237673470661" for WhatsApp.
+  const digits = (phone) => phone.replace(/[^\d+]/g, "");
+  const contactCard = (c) => `
+    <div class="contact-card reveal">
+      <h3>${esc(c.name)}</h3>
+      <p class="phone">${esc(c.phone)}</p>
+      <div class="card-actions">
+        <a class="btn btn-small" href="tel:${esc(digits(c.phone))}">Appeler</a>
+        <a class="btn btn-small btn-outline" href="https://wa.me/${esc(digits(c.phone).replace("+", ""))}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>`;
+
   const initial = (name) => (isPlaceholder(name) ? "·" : name.trim()[0]);
 
   /* ---------- Simple text bindings ---------- */
@@ -25,15 +37,13 @@
     venueAddress: W.venue.address,
     venueNotes: W.venue.notes,
     registryIntro: W.registry.intro,
-    contactEmail: W.contactEmail,
+    lodgingText: W.lodging.text,
   };
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.dataset.bind;
     if (key === "heroPhoto") return;
     el.textContent = binds[key] ?? "";
   });
-  const mail = $('[data-bind="contactEmail"]');
-  if (mail && !isPlaceholder(W.contactEmail)) mail.href = `mailto:${W.contactEmail}`;
   document.title = `${W.couple.partner1} & ${W.couple.partner2}`;
 
   // Hero photo: only swap it in once the file actually loads, so a missing file keeps the gradient.
@@ -58,26 +68,35 @@
         )
         .join(""),
 
-    schedule: () =>
-      W.schedule
+    ceremonies: () =>
+      W.ceremonies
         .map(
-          (e) => `<li class="reveal"><time>${esc(e.time)}</time>
-            <div><strong>${esc(e.title)}</strong><span>${esc(e.place)}</span></div></li>`
+          (c) => `<article class="ceremony reveal">
+            <time>${esc(c.time)}</time>
+            <h3>${esc(c.title)}</h3>
+            <p class="muted">${esc(c.text)}</p>
+            <p class="ceremony-place">${esc(W.venue.name)}</p>
+          </article>`
         )
         .join(""),
 
-    hotels: () =>
-      W.venue.hotels
-        .map((h) => {
-          const name = h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}</a>` : esc(h.name);
-          return `<li><strong>${name}</strong><br><span class="muted">${esc(h.detail)}</span></li>`;
-        })
-        .join(""),
+    // The "GPS module": one tap opens turn-by-turn directions from the guest's current position.
+    gps: () => {
+      const q = encodeURIComponent(W.venue.mapQuery);
+      return `
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
+        <a class="btn btn-outline" href="${esc(W.venue.shareUrl)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        <a class="btn btn-outline" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Ouvrir dans Waze</a>`;
+    },
 
+    // Google's keyless embed: maps.google.com/maps?q=...&output=embed
     map: () =>
-      W.venue.mapEmbedUrl
-        ? `<iframe src="${esc(W.venue.mapEmbedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to the venue"></iframe>`
-        : `<p>Map coming soon</p>`,
+      `<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(W.venue.mapQuery)}&z=16&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : ${esc(W.venue.name)}"></iframe>`,
+
+    lodging: () => contactCard(W.lodging.contact),
+
+    contacts: () => W.contacts.map(contactCard).join(""),
 
     gallery: () => {
       if (W.photos.gallery.length) $("#gallery").hidden = false;
@@ -89,14 +108,16 @@
     faq: () =>
       W.faq.map((f) => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(""),
 
-    registry: () =>
-      W.registry.links
+    registry: () => {
+      if (W.registry.links.length) $("#registry").hidden = false;
+      return W.registry.links
         .map((l) =>
           l.url
             ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
             : `<span class="btn" aria-disabled="true">${esc(l.label)}</span>`
         )
-        .join(""),
+        .join("");
+    },
   };
   document.querySelectorAll("[data-render]").forEach((el) => {
     const fn = render[el.dataset.render];
@@ -136,7 +157,7 @@
   );
 
   /* ---------- Scroll reveal ---------- */
-  document.querySelectorAll(".section > h2, .section > .eyebrow, .rsvp-form, .venue-grid, .dress").forEach((el) => el.classList.add("reveal"));
+  document.querySelectorAll(".section > h2, .section > .eyebrow, .section > .narrow, .rsvp-form, .venue-grid, .dress").forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -156,13 +177,13 @@
     ev.preventDefault();
     status.className = "form-status";
     if (!form.checkValidity()) {
-      status.textContent = "Please fill in your name, email, and whether you can attend.";
+      status.textContent = "Merci d'indiquer votre nom, votre email et si vous serez présent(e).";
       status.classList.add("error");
       return;
     }
     const btn = form.querySelector("button");
     btn.disabled = true;
-    status.textContent = "Sending…";
+    status.textContent = "Envoi en cours…";
     try {
       const res = await fetch("/api/rsvp", {
         method: "POST",
@@ -170,11 +191,11 @@
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      if (!res.ok) throw new Error(data.error || "Une erreur est survenue.");
       form.reset();
-      status.textContent = "Thank you! Your RSVP is in.";
+      status.textContent = "Merci ! Votre réponse a bien été reçue.";
     } catch (err) {
-      status.textContent = `${err.message} Please try again, or email us.`;
+      status.textContent = `${err.message} Réessayez, ou contactez Fabrice ou Willy.`;
       status.classList.add("error");
     } finally {
       btn.disabled = false;
