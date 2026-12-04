@@ -1,28 +1,49 @@
 /**
- * Google Apps Script that receives RSVPs and appends them to a Google Sheet.
+ * Google Apps Script: receives RSVPs from api/rsvp.js and appends them to the Sheet.
+ * Paste this into the Sheet "RSVP · Urielle & Christel" via Extensions > Apps Script.
  *
- * Setup (5 minutes):
- * 1. Create a Google Sheet. Row 1 headers:
- *    receivedAt | name | email | attending | guests | dietary | message
- * 2. Extensions > Apps Script. Paste this file, save.
- * 3. Deploy > New deployment > type "Web app".
- *    Execute as: Me. Who has access: Anyone.
- * 4. Copy the Web app URL (https://script.google.com/macros/s/.../exec).
- * 5. In Vercel: Project > Settings > Environment Variables
- *    Name: RSVP_WEBHOOK_URL   Value: that URL   Environments: Production + Preview
- * 6. Redeploy (env vars only apply to NEW deployments).
+ * Security: the web app URL must be public ("Anyone") so Vercel can reach it.
+ * To stop strangers who find the URL from writing rows, every request must carry
+ * a shared secret that only Vercel and this script know:
+ *   Apps Script: Project Settings (gear) > Script properties > RSVP_SECRET = <long random string>
+ *   Vercel:      Settings > Environment Variables > RSVP_SECRET = <the same string>
  */
+const HEADERS = ["Reçu le", "Nom", "Email", "Présence", "Personnes", "Restrictions alimentaires", "Message"];
+
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  sheet.appendRow([
-    data.receivedAt,
-    data.name,
-    data.email,
-    data.attending,
-    data.guests,
-    data.dietary,
-    data.message,
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+
+  const secret = PropertiesService.getScriptProperties().getProperty("RSVP_SECRET");
+  if (!secret || data.secret !== secret) {
+    return json({ ok: false, error: "unauthorized" });
+  }
+
+  // Two guests submitting at the same second must not overwrite each other's row.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+    sheet.appendRow([
+      new Date(data.receivedAt),
+      data.name,
+      data.email,
+      data.attending === "yes" ? "Oui" : "Non",
+      data.guests,
+      data.dietary || "",
+      data.message || "",
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+  return json({ ok: true });
+}
+
+// Lets you open the URL in a browser to check the deployment is alive.
+function doGet() {
+  return json({ ok: true, service: "rsvp" });
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
