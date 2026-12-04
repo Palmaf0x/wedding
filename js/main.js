@@ -20,6 +20,8 @@
       </div>
     </div>`;
 
+  const venueById = (id) => W.venues.find((v) => v.id === id) || W.venues[0];
+
   const initial = (name) => (isPlaceholder(name) ? "·" : name.trim()[0]);
 
   /* ---------- Simple text bindings ---------- */
@@ -33,9 +35,9 @@
     cityLabel: W.cityLabel,
     rsvpDeadline: W.rsvpDeadline,
     dressCode: W.dressCode,
-    venueName: W.venue.name,
-    venueAddress: W.venue.address,
-    venueNotes: W.venue.notes,
+    verseTitle: W.verse.title,
+    verseText: W.verse.text,
+    verseRef: W.verse.ref,
     registryIntro: W.registry.intro,
     lodgingText: W.lodging.text,
   };
@@ -44,7 +46,6 @@
     if (key === "heroPhoto") return;
     el.textContent = binds[key] ?? "";
   });
-  document.title = `${W.couple.partner1} & ${W.couple.partner2}`;
 
   // Hero photo: only swap it in once the file actually loads, so a missing file keeps the gradient.
   if (W.photos.hero) {
@@ -77,31 +78,31 @@
         ? `<img src="${esc(W.photos.band.src)}" alt="" loading="lazy"><p class="band-caption reveal">${esc(W.photos.band.caption)}</p>`
         : "",
 
-    ceremonies: () =>
-      W.ceremonies
-        .map(
-          (c) => `<article class="ceremony reveal">
-            <time>${esc(c.time)}</time>
-            <h3>${esc(c.title)}</h3>
-            <p class="muted">${esc(c.text)}</p>
-            <p class="ceremony-place">${esc(W.venue.name)}</p>
-          </article>`
-        )
+    // Event cards styled like the save-the-date: big day number, month, time, place.
+    events: () =>
+      W.events
+        .map((e) => {
+          const v = venueById(e.venue);
+          return `<article class="event reveal">
+            <h3>${esc(e.title)}</h3>
+            <div class="event-date">
+              <span class="event-day">${esc(e.day)}</span>
+              <span class="event-month">${esc(e.weekday)}<br>${esc(e.month)}</span>
+            </div>
+            <p class="event-time">${esc(e.time)}</p>
+            <a class="event-place" href="#lieu" data-venue="${esc(v.id)}">${esc(v.name)}</a>
+          </article>`;
+        })
         .join(""),
 
-    // The "GPS module": one tap opens turn-by-turn directions from the guest's current position.
-    gps: () => {
-      const q = encodeURIComponent(W.venue.mapQuery);
-      return `
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
-        <a class="btn btn-outline" href="${esc(W.venue.shareUrl)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
-        <a class="btn btn-outline" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Ouvrir dans Waze</a>`;
-    },
-
-    // Google's keyless embed: maps.google.com/maps?q=...&output=embed
-    map: () =>
-      `<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(W.venue.mapQuery)}&z=16&output=embed"
-        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : ${esc(W.venue.name)}"></iframe>`,
+    venueTabs: () =>
+      W.venues
+        .map((v, i) => {
+          const what = W.events.filter((e) => e.venue === v.id).map((e) => e.title).join(" · ");
+          return `<button role="tab" class="venue-tab" data-venue="${esc(v.id)}" aria-selected="${i === 0}">
+            <strong>${esc(v.name)}</strong><span>${esc(what)}</span></button>`;
+        })
+        .join(""),
 
     lodging: () => contactCard(W.lodging.contact),
 
@@ -134,6 +135,31 @@
   document.querySelectorAll("[data-render]").forEach((el) => {
     const fn = render[el.dataset.render];
     if (fn) el.innerHTML = fn();
+  });
+
+  /* ---------- Venues: tabs switch the details, GPS buttons and map ---------- */
+  const selectVenue = (id) => {
+    const v = venueById(id);
+    const q = encodeURIComponent(v.mapQuery);
+    document.querySelectorAll(".venue-tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.venue === v.id));
+    $('[data-render="venueDetails"]').innerHTML = `
+      <h3>${esc(v.name)}</h3>
+      <p>${esc(v.address)}</p>
+      <p class="muted">${esc(v.notes)}</p>
+      <div class="gps-actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
+        <a class="btn btn-outline" href="${esc(v.shareUrl || `https://www.google.com/maps/search/?api=1&query=${q}`)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        <a class="btn btn-outline" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Ouvrir dans Waze</a>
+      </div>`;
+    // Google's keyless embed: maps.google.com/maps?q=...&output=embed
+    $('[data-render="map"]').innerHTML = `<iframe src="https://maps.google.com/maps?q=${q}&z=15&output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : ${esc(v.name)}"></iframe>`;
+  };
+  selectVenue(W.venues[0].id);
+  // Both the tabs and the place links on event cards carry data-venue.
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-venue]");
+    if (el) selectVenue(el.dataset.venue);
   });
 
   /* ---------- Lightbox ---------- */
@@ -195,7 +221,7 @@
   );
 
   /* ---------- Scroll reveal ---------- */
-  document.querySelectorAll(".section > h2, .section > .eyebrow, .section > .narrow, .rsvp-form, .venue-grid, .dress").forEach((el) => el.classList.add("reveal"));
+  document.querySelectorAll(".section > h2, .section > .eyebrow, .section > .narrow, .rsvp-form, .venue-grid, .venue-tabs, .dress, .verse > *").forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {

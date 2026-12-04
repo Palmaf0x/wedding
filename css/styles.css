@@ -13,6 +13,7 @@
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Instrument Sans", system-ui, sans-serif;
+  --script: "Pinyon Script", "Cormorant Garamond", cursive;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max: 68rem;
@@ -46,6 +47,7 @@ em { font-style: italic; color: var(--gold); }
   margin-bottom: 1rem;
 }
 .muted { color: var(--muted); }
+.script { font-family: var(--script); font-weight: 400; line-height: 1.1; }
 .narrow { max-width: 36rem; margin: 0 auto 2rem; }
 
 /* ---------- Nav ---------- */
@@ -103,10 +105,15 @@ em { font-style: italic; color: var(--gold); }
   position: relative; order: 1; align-self: center; text-align: center;
   padding: 7rem 3rem 4rem;
 }
-.hero .eyebrow { color: var(--gold-light); }
+.hero-script { font-size: clamp(2.5rem, 5vw, 3.75rem); color: var(--gold-light); margin-bottom: 0.75rem; }
+.hero-names { text-transform: uppercase; letter-spacing: 0.12em; }
+.rings-divider { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; color: var(--gold-light); }
+.rings-divider span { height: 1px; width: min(7rem, 22vw); background: linear-gradient(90deg, transparent, var(--gold-light)); }
+.rings-divider span:last-child { transform: scaleX(-1); }
+.rings-divider svg { width: 2.5rem; height: 1.5rem; }
 .hero-names {
   color: #fff;
-  font-size: clamp(3.25rem, 7vw, 6.5rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
   display: flex; flex-direction: column; align-items: center; gap: 0.1em;
 }
 .amp { color: var(--gold-light); font-size: 0.6em; line-height: 1; }
@@ -166,15 +173,37 @@ em { font-style: italic; color: var(--gold); }
   font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
-/* Ceremonies */
-.ceremonies { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; max-width: 48rem; }
-.ceremony {
-  background: var(--white); padding: 3rem 2rem; border-top: 2px solid var(--gold);
-  box-shadow: 0 20px 50px -30px rgba(15, 74, 54, 0.35);
+/* Verse band (Ében-Ézer), echoing the save-the-date */
+.verse {
+  background: radial-gradient(ellipse at 50% 0%, #17644a, var(--emerald-deep) 70%);
+  color: #fff; text-align: center; padding: clamp(4rem, 9vw, 6rem) 6%;
+  border-block: 1px solid var(--gold);
 }
-.ceremony time { font-family: var(--serif); font-size: 1.5rem; color: var(--gold-text); }
-.ceremony h3 { font-size: 2rem; margin: 0.5rem 0 0.75rem; }
-.ceremony-place { margin-top: 1.25rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--emerald); }
+.verse-title { display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--gold-light); }
+.verse-title .script { font-size: clamp(3rem, 8vw, 5rem); }
+.leaf { width: clamp(3rem, 8vw, 5rem); height: 2.5rem; color: var(--gold); }
+.leaf-left { transform: scaleX(-1); }
+.verse-text { font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 3vw, 1.9rem); margin-top: 0.5rem; }
+.verse-ref { margin-top: 0.75rem; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); }
+
+/* Event cards: big day number like the save-the-date */
+.events { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; max-width: 60rem; }
+.event {
+  background: var(--white); padding: 2.5rem 1.75rem; border-top: 2px solid var(--gold);
+  box-shadow: 0 20px 50px -30px rgba(15, 74, 54, 0.35);
+  display: grid; justify-items: center; gap: 0.75rem;
+}
+.event h3 { font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.event-date { display: flex; align-items: center; gap: 0.75rem; }
+.event-day { font-family: var(--serif); font-size: 3.75rem; line-height: 1; color: var(--emerald); }
+.event-month { text-align: left; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.event-time { font-family: var(--serif); font-size: 1.35rem; color: var(--gold-text); }
+.event-place {
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--emerald);
+  text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+}
+.event-place:hover { color: var(--gold-text); }
+
 .dress { margin-top: 4rem; }
 .dress p { max-width: 32rem; margin: 0 auto; }
 .swatches { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
@@ -187,6 +216,17 @@ em { font-style: italic; color: var(--gold); }
 .venue-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; text-align: left; align-items: start; }
 .venue-map { aspect-ratio: 4 / 3; background: var(--tint); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
 .venue-map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.4) sepia(0.15); }
+.venue-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+.venue-tab {
+  font: inherit; cursor: pointer; background: transparent; color: var(--emerald);
+  border: 1px solid var(--line); padding: 0.9rem 1.5rem; display: grid; gap: 0.2rem; min-width: 14rem;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s;
+}
+.venue-tab strong { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; }
+.venue-tab span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-text); }
+.venue-tab[aria-selected="true"] { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
+.venue-tab[aria-selected="true"] span { color: var(--gold-light); }
+.venue-text .gps-actions { margin-top: 1.5rem; }
 .venue-for { margin: 1.5rem 0; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); }
 .gps-actions { display: grid; gap: 0.75rem; justify-items: stretch; text-align: center; }
 

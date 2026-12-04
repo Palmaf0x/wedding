@@ -3,19 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notre mariage</title>
-  <meta name="description" content="Rejoignez-nous pour célébrer notre mariage au Prodiges Hôtel, Yaoundé.">
+  <title>Urielle &amp; Christel · 26 décembre 2026</title>
+  <meta name="description" content="Urielle &amp; Christel se marient : Dot le 24 décembre, Bénédiction nuptiale le 26 décembre 2026 à Yaoundé.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0f4a36">
-  <meta property="og:title" content="Notre mariage">
+  <meta property="og:title" content="Urielle &amp; Christel · Save the Date">
   <meta property="og:image" content="assets/photos/hero-demande.jpg">
   <link rel="preload" as="image" href="assets/photos/hero-demande.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+<!-- Reusable gold leaf sprig (inspired by the save-the-date card). Use with <svg><use href="#leaf"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 64 32">
+    <path d="M2 16 H62" stroke="currentColor" stroke-width="1.2" fill="none"/>
+    <g fill="currentColor">
+      <path d="M14 16c2-6 8-9 13-9-2 5-7 9-13 9z"/><path d="M14 16c2 6 8 9 13 9-2-5-7-9-13-9z"/>
+      <path d="M30 16c2-5 7-8 11-8-2 4-6 8-11 8z"/><path d="M30 16c2 5 7 8 11 8-2-4-6-8-11-8z"/>
+      <path d="M44 16c1.5-4 5-6 8-6-1.5 3-4.5 6-8 6z"/><path d="M44 16c1.5 4 5 6 8 6-1.5-3-4.5-6-8-6z"/>
+    </g>
+  </symbol>
+  <symbol id="rings" viewBox="0 0 48 28">
+    <circle cx="18" cy="14" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+    <circle cx="30" cy="14" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+  </symbol>
+</svg>
 
 <nav id="nav" class="nav">
   <a href="#home" class="nav-mark" data-bind="monogram"></a>
@@ -37,12 +53,13 @@
     <div class="hero-veil"></div>
   </div>
   <div class="hero-content">
-    <p class="eyebrow">Nous nous marions</p>
+    <p class="script hero-script">Save the Date</p>
     <h1 class="hero-names">
       <span data-bind="partner1"></span>
       <em class="amp">&amp;</em>
       <span data-bind="partner2"></span>
     </h1>
+    <div class="rings-divider" aria-hidden="true"><span></span><svg><use href="#rings"/></svg><span></span></div>
     <p class="hero-meta"><span data-bind="dateLabel"></span> <span class="dot">·</span> <span data-bind="cityLabel"></span></p>
     <div class="countdown" aria-live="polite">
       <div><strong data-count="days">0</strong><span>jours</span></div>
@@ -54,6 +71,16 @@
 </header>
 
 <main>
+  <section class="verse" aria-label="Verset">
+    <div class="verse-title">
+      <svg class="leaf leaf-left" aria-hidden="true"><use href="#leaf"/></svg>
+      <p class="script" data-bind="verseTitle"></p>
+      <svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg>
+    </div>
+    <p class="verse-text" data-bind="verseText"></p>
+    <p class="verse-ref" data-bind="verseRef"></p>
+  </section>
+
   <section id="story" class="section">
     <p class="eyebrow">Chapitre un</p>
     <h2>Notre <em>histoire</em></h2>
@@ -63,7 +90,7 @@
   <section id="programme" class="section section-tint">
     <p class="eyebrow">Le grand jour</p>
     <h2>Le <em>programme</em></h2>
-    <div class="ceremonies" data-render="ceremonies"></div>
+    <div class="events" data-render="events"></div>
     <div class="dress">
       <h3>Code vestimentaire</h3>
       <p data-bind="dressCode"></p>
@@ -76,14 +103,9 @@
   <section id="lieu" class="section">
     <p class="eyebrow">Comment venir</p>
     <h2>Lieu &amp; <em>GPS</em></h2>
+    <div class="venue-tabs" role="tablist" data-render="venueTabs"></div>
     <div class="venue-grid">
-      <div class="venue-text">
-        <h3 data-bind="venueName"></h3>
-        <p data-bind="venueAddress"></p>
-        <p class="muted" data-bind="venueNotes"></p>
-        <p class="venue-for">Bénédiction nuptiale <span class="dot">·</span> Cocktail dînatoire</p>
-        <div class="gps-actions" data-render="gps"></div>
-      </div>
+      <div class="venue-text" data-render="venueDetails" aria-live="polite"></div>
       <div class="venue-map" data-render="map"></div>
     </div>
   </section>
@@ -147,7 +169,7 @@
 <footer class="footer">
   <p class="footer-names" data-bind="monogramLong"></p>
   <p data-bind="hashtag"></p>
-  <p class="muted"><span data-bind="dateLabel"></span> · Prodiges Hôtel, Yaoundé</p>
+  <p class="muted"><span data-bind="dateLabel"></span> · Yaoundé</p>
 </footer>
 
 <dialog class="lightbox" aria-label="Photo agrandie">

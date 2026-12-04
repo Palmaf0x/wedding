@@ -5,16 +5,23 @@
  */
 window.WEDDING = {
   couple: {
-    partner1: "[Prénom 1]",
-    partner2: "[Prénom 2]",
-    hashtag: "#[NotreHashtag]",
+    partner1: "Urielle",
+    partner2: "Christel",
+    fullNames: "Urielle Nya Nfangda & Djoukam Moumbe Christel",
+    hashtag: "#UrielleEtChristel",
   },
 
-  // ISO 8601 with the venue's UTC offset (Cameroon = +01:00) so the countdown is right for every guest.
-  date: "2027-06-19T14:00:00+01:00",
-  dateLabel: "[Samedi 19 juin 2027]",
+  // Countdown target: the Bénédiction nuptiale. ISO 8601 with Cameroon's offset (+01:00).
+  date: "2026-12-26T14:00:00+01:00",
+  dateLabel: "24 & 26 décembre 2026",
   cityLabel: "Yaoundé, Cameroun",
-  rsvpDeadline: "[1er mai 2027]",
+  rsvpDeadline: "[date limite à confirmer]",
+
+  verse: {
+    title: "Ében-Ézer",
+    text: "Jusqu'ici, l'Éternel nous a secourus.",
+    ref: "1 Samuel 7:12",
+  },
 
   // Photos live in assets/photos/ (resized to ~1400px, ~150 KB each).
   photos: {
@@ -22,6 +29,7 @@ window.WEDDING = {
     // Full-width photo band between "Programme" and "Lieu".
     band: { src: "assets/photos/quebec-chateau.jpg", caption: "Et l'aventure continue… à deux." },
     gallery: [
+      { src: "assets/photos/save-the-date.jpg", alt: "Le faire-part Save the Date" },
       { src: "assets/photos/mariee.jpg", alt: "La mariée, bouquet blanc à la main" },
       { src: "assets/photos/bouquet.jpg", alt: "Bouquet de roses devant le cœur de fleurs" },
       { src: "assets/photos/bague.jpg", alt: "La bague au doigt" },
@@ -45,21 +53,31 @@ window.WEDDING = {
     { year: "[2026]", title: "Le premier « oui »", text: "[À confirmer : mariage civil ? Racontez ce moment.]", photo: "assets/photos/signature.jpg" },
   ],
 
-  // The two ceremonies the couple asked for. Both take place at the venue below.
-  ceremonies: [
-    { time: "[14h00]", title: "Bénédiction nuptiale", text: "[Détails : salle, arrivée des invités…]" },
-    { time: "[18h00]", title: "Cocktail dînatoire", text: "[Détails : animation, dîner, soirée…]" },
+  // Each event points at a venue by id (see venues below).
+  events: [
+    { day: "24", month: "décembre 2026", weekday: "Jeudi", time: "14h00", title: "Dot", venue: "dot" },
+    { day: "26", month: "décembre 2026", weekday: "Samedi", time: "14h00", title: "Bénédiction nuptiale", venue: "prodiges" },
+    { day: "26", month: "décembre 2026", weekday: "Samedi", time: "[heure à confirmer]", title: "Cocktail dînatoire", venue: "prodiges" },
   ],
 
-  venue: {
-    name: "Prodiges Hôtel",
-    address: "Carrefour Monti, Yaoundé, Cameroun",
-    // The exact pin the couple shared. Used for the "Ouvrir dans Google Maps" button.
-    shareUrl: "https://share.google/LWtVq31PT44wWwgu8",
-    // Text query used for the embedded map, the directions link and Waze.
-    mapQuery: "Prodiges Hôtel, Yaoundé, Cameroun",
-    notes: "[Parking, repères pour trouver l'hôtel, conseils taxi…]",
-  },
+  venues: [
+    {
+      id: "dot",
+      name: "Ngousso · Hôpital Général",
+      address: "Quartier Ngousso, près de l'Hôpital Général, Yaoundé",
+      mapQuery: "Hôpital Général de Yaoundé, Ngousso",
+      shareUrl: "", // paste a Google Maps share link here for an exact pin
+      notes: "[Repère précis du lieu de la Dot à confirmer.]",
+    },
+    {
+      id: "prodiges",
+      name: "Prodiges Hôtel",
+      address: "Carrefour Monti, Yaoundé",
+      mapQuery: "Prodiges Hôtel, Yaoundé, Cameroun",
+      shareUrl: "https://share.google/LWtVq31PT44wWwgu8",
+      notes: "[Parking, repères pour trouver l'hôtel, conseils taxi…]",
+    },
+  ],
 
   lodging: {
     text: "Des chambres sont disponibles au Prodiges Hôtel pour les invités. Réservez directement auprès de Sandra.",
@@ -72,7 +90,7 @@ window.WEDDING = {
     { name: "Willy", phone: "+237 6 97 83 15 93" },
   ],
 
-  dressCode: "Thème : vert émeraude, blanc et or royal. [Précisez la tenue souhaitée.]",
+  dressCode: "Thème : vert émeraude, blanc et or royal.",
 
   faq: [
     { q: "Puis-je venir accompagné(e) ?", a: "[Votre invitation précise les personnes conviées. Contactez-nous en cas de doute.]" },
