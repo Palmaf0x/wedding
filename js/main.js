@@ -57,16 +57,25 @@
 
   /* ---------- List renderers ---------- */
   const render = {
+    // Zig-zag chapters: CSS flips every other one so photo and text alternate sides.
     story: () =>
       W.story
         .map(
-          (s) => `<li class="reveal">
-            <span class="year">${esc(s.year)}</span>
-            <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
-            ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy">` : ""}</div>
+          (s) => `<li class="chapter reveal">
+            ${s.photo ? `<figure class="arch"><img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy"></figure>` : ""}
+            <div class="chapter-text">
+              <span class="year">${esc(s.year)}</span>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.text)}</p>
+            </div>
           </li>`
         )
         .join(""),
+
+    band: () =>
+      W.photos.band
+        ? `<img src="${esc(W.photos.band.src)}" alt="" loading="lazy"><p class="band-caption reveal">${esc(W.photos.band.caption)}</p>`
+        : "",
 
     ceremonies: () =>
       W.ceremonies
@@ -101,7 +110,10 @@
     gallery: () => {
       if (W.photos.gallery.length) $("#gallery").hidden = false;
       return W.photos.gallery
-        .map((p) => `<img class="reveal" src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">`)
+        .map(
+          (p, i) => `<button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}">
+            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>`
+        )
         .join("");
     },
 
@@ -122,6 +134,32 @@
   document.querySelectorAll("[data-render]").forEach((el) => {
     const fn = render[el.dataset.render];
     if (fn) el.innerHTML = fn();
+  });
+
+  /* ---------- Lightbox ---------- */
+  const box = $(".lightbox");
+  const boxImg = box.querySelector("img");
+  let current = 0;
+  const show = (i) => {
+    const list = W.photos.gallery;
+    current = (i + list.length) % list.length; // wrap around both ways
+    boxImg.src = list[current].src;
+    boxImg.alt = list[current].alt;
+  };
+  $(".gallery").addEventListener("click", (e) => {
+    const item = e.target.closest(".gallery-item");
+    if (!item) return;
+    show(Number(item.dataset.index));
+    box.showModal();
+  });
+  box.querySelector(".prev").addEventListener("click", () => show(current - 1));
+  box.querySelector(".next").addEventListener("click", () => show(current + 1));
+  box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => e.target === box && box.close()); // click the backdrop to close
+  document.addEventListener("keydown", (e) => {
+    if (!box.open) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
   });
 
   /* ---------- Countdown ---------- */

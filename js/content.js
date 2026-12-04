@@ -16,18 +16,33 @@ window.WEDDING = {
   cityLabel: "Yaoundé, Cameroun",
   rsvpDeadline: "[1er mai 2027]",
 
-  // Photos: drop files in assets/photos/ and list them here.
+  // Photos live in assets/photos/ (resized to ~1400px, ~150 KB each).
   photos: {
-    hero: "assets/photos/hero.jpg",
+    hero: "assets/photos/hero-demande.jpg",
+    // Full-width photo band between "Programme" and "Lieu".
+    band: { src: "assets/photos/quebec-chateau.jpg", caption: "Et l'aventure continue… à deux." },
     gallery: [
-      // { src: "assets/photos/IMG-20261203-WA0002.jpg", alt: "Décrivez le moment" },
+      { src: "assets/photos/mariee.jpg", alt: "La mariée, bouquet blanc à la main" },
+      { src: "assets/photos/bouquet.jpg", alt: "Bouquet de roses devant le cœur de fleurs" },
+      { src: "assets/photos/bague.jpg", alt: "La bague au doigt" },
+      { src: "assets/photos/chutes-ensemble.jpg", alt: "Devant les chutes" },
+      { src: "assets/photos/soiree.jpg", alt: "Sourires en soirée" },
+      { src: "assets/photos/coeur-fleurs.jpg", alt: "Le cœur de fleurs blanches" },
+      { src: "assets/photos/vieux-quebec.jpg", alt: "Dans les jardins du Vieux-Québec" },
+      { src: "assets/photos/famille.jpg", alt: "Avec la famille" },
+      { src: "assets/photos/elle.jpg", alt: "Elle, rayonnante" },
+      { src: "assets/photos/temoins.jpg", alt: "Avec les témoins" },
+      { src: "assets/photos/belvedere.jpg", alt: "Main dans la main au belvédère" },
+      { src: "assets/photos/lui.jpg", alt: "Lui, élégant" },
     ],
   },
 
+  // Each chapter gets a photo. Years and texts are placeholders for the couple to fill in.
   story: [
-    { year: "[2019]", title: "Notre rencontre", text: "[Quelques phrases sur le jour où vous vous êtes rencontrés.]", photo: "" },
-    { year: "[2022]", title: "Notre première aventure", text: "[Un voyage, un souvenir que vous aimez tous les deux.]", photo: "" },
-    { year: "[2026]", title: "La demande", text: "[Où, comment, et qui a pleuré en premier.]", photo: "" },
+    { year: "[2019]", title: "Nous deux", text: "[Quelques phrases sur votre rencontre.]", photo: "assets/photos/nous-deux.jpg" },
+    { year: "[2024]", title: "Nos aventures", text: "[Le Québec, les chutes, les souvenirs que vous aimez.]", photo: "assets/photos/quebec-chutes.jpg" },
+    { year: "[2025]", title: "La demande", text: "[Un cœur de fleurs, une question… et un grand oui.]", photo: "assets/photos/la-demande.jpg" },
+    { year: "[2026]", title: "Le premier « oui »", text: "[À confirmer : mariage civil ? Racontez ce moment.]", photo: "assets/photos/signature.jpg" },
   ],
 
   // The two ceremonies the couple asked for. Both take place at the venue below.
