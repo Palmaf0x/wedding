@@ -1,0 +1,12 @@
+# Vercel CLI link info (project/org ids for your machine)
+.vercel
+
+# Local secrets: never commit these
+.env
+.env*.local
+
+# Tooling state
+.claude-flow/
+node_modules/
+.DS_Store
+Thumbs.db

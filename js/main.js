@@ -1,0 +1,268 @@
+// main.js: reads window.WEDDING (from content.js) and fills the page.
+(() => {
+  const W = window.WEDDING;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const isPlaceholder = (s) => !s || /^\[.*\]$/.test(s);
+
+  // Escape text before putting it in innerHTML, so content can never inject markup.
+  const esc = (s = "") =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // "+237 6 73 47 06 61" -> "+237673470661" for tel: links, "237673470661" for WhatsApp.
+  const digits = (phone) => phone.replace(/[^\d+]/g, "");
+  const contactCard = (c) => `
+    <div class="contact-card reveal">
+      <h3>${esc(c.name)}</h3>
+      <p class="phone">${esc(c.phone)}</p>
+      <div class="card-actions">
+        <a class="btn btn-small" href="tel:${esc(digits(c.phone))}">Appeler</a>
+        <a class="btn btn-small btn-outline" href="https://wa.me/${esc(digits(c.phone).replace("+", ""))}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>`;
+
+  const venueById = (id) => W.venues.find((v) => v.id === id) || W.venues[0];
+
+  const initial = (name) => (isPlaceholder(name) ? "·" : name.trim()[0]);
+
+  /* ---------- Simple text bindings ---------- */
+  const binds = {
+    partner1: W.couple.partner1,
+    partner2: W.couple.partner2,
+    monogram: `${initial(W.couple.partner1)} & ${initial(W.couple.partner2)}`,
+    monogramLong: `${W.couple.partner1} & ${W.couple.partner2}`,
+    hashtag: W.couple.hashtag,
+    dateLabel: W.dateLabel,
+    cityLabel: W.cityLabel,
+    rsvpDeadline: W.rsvpDeadline,
+    dressCode: W.dressCode,
+    verseTitle: W.verse.title,
+    verseText: W.verse.text,
+    verseRef: W.verse.ref,
+    registryIntro: W.registry.intro,
+    lodgingText: W.lodging.text,
+  };
+  document.querySelectorAll("[data-bind]").forEach((el) => {
+    const key = el.dataset.bind;
+    if (key === "heroPhoto") return;
+    el.textContent = binds[key] ?? "";
+  });
+
+  // Hero photo: only swap it in once the file actually loads, so a missing file keeps the gradient.
+  if (W.photos.hero) {
+    const probe = new Image();
+    probe.onload = () => {
+      $('[data-bind="heroPhoto"]').style.backgroundImage = `url("${W.photos.hero}")`;
+    };
+    probe.src = W.photos.hero;
+  }
+
+  /* ---------- List renderers ---------- */
+  const render = {
+    // Zig-zag chapters: CSS flips every other one so photo and text alternate sides.
+    story: () =>
+      W.story
+        .map(
+          (s) => `<li class="chapter reveal">
+            ${s.photo ? `<figure class="arch"><img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy"></figure>` : ""}
+            <div class="chapter-text">
+              <span class="year">${esc(s.year)}</span>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.text)}</p>
+            </div>
+          </li>`
+        )
+        .join(""),
+
+    band: () =>
+      W.photos.band
+        ? `<img src="${esc(W.photos.band.src)}" alt="" loading="lazy"><p class="band-caption reveal">${esc(W.photos.band.caption)}</p>`
+        : "",
+
+    // Event cards styled like the save-the-date: big day number, month, time, place.
+    events: () =>
+      W.events
+        .map((e) => {
+          const v = venueById(e.venue);
+          return `<article class="event reveal">
+            <h3>${esc(e.title)}</h3>
+            <div class="event-date">
+              <span class="event-day">${esc(e.day)}</span>
+              <span class="event-month">${esc(e.weekday)}<br>${esc(e.month)}</span>
+            </div>
+            <p class="event-time">${esc(e.time)}</p>
+            <a class="event-place" href="#lieu" data-venue="${esc(v.id)}">${esc(v.name)}</a>
+          </article>`;
+        })
+        .join(""),
+
+    venueTabs: () =>
+      W.venues
+        .map((v, i) => {
+          const what = W.events.filter((e) => e.venue === v.id).map((e) => e.title).join(" · ");
+          return `<button role="tab" class="venue-tab" data-venue="${esc(v.id)}" aria-selected="${i === 0}">
+            <strong>${esc(v.name)}</strong><span>${esc(what)}</span></button>`;
+        })
+        .join(""),
+
+    lodging: () => contactCard(W.lodging.contact),
+
+    contacts: () => W.contacts.map(contactCard).join(""),
+
+    gallery: () => {
+      if (W.photos.gallery.length) $("#gallery").hidden = false;
+      return W.photos.gallery
+        .map(
+          (p, i) => `<button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}">
+            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>`
+        )
+        .join("");
+    },
+
+    faq: () =>
+      W.faq.map((f) => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(""),
+
+    registry: () => {
+      if (W.registry.links.length) $("#registry").hidden = false;
+      return W.registry.links
+        .map((l) =>
+          l.url
+            ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+            : `<span class="btn" aria-disabled="true">${esc(l.label)}</span>`
+        )
+        .join("");
+    },
+  };
+  document.querySelectorAll("[data-render]").forEach((el) => {
+    const fn = render[el.dataset.render];
+    if (fn) el.innerHTML = fn();
+  });
+
+  /* ---------- Venues: tabs switch the details, GPS buttons and map ---------- */
+  const selectVenue = (id) => {
+    const v = venueById(id);
+    const q = encodeURIComponent(v.mapQuery);
+    document.querySelectorAll(".venue-tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.venue === v.id));
+    $('[data-render="venueDetails"]').innerHTML = `
+      <h3>${esc(v.name)}</h3>
+      <p>${esc(v.address)}</p>
+      <p class="muted">${esc(v.notes)}</p>
+      <div class="gps-actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
+        <a class="btn btn-outline" href="${esc(v.shareUrl || `https://www.google.com/maps/search/?api=1&query=${q}`)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        <a class="btn btn-outline" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Ouvrir dans Waze</a>
+      </div>`;
+    // Google's keyless embed: maps.google.com/maps?q=...&output=embed
+    $('[data-render="map"]').innerHTML = `<iframe src="https://maps.google.com/maps?q=${q}&z=15&output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : ${esc(v.name)}"></iframe>`;
+  };
+  selectVenue(W.venues[0].id);
+  // Both the tabs and the place links on event cards carry data-venue.
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-venue]");
+    if (el) selectVenue(el.dataset.venue);
+  });
+
+  /* ---------- Lightbox ---------- */
+  const box = $(".lightbox");
+  const boxImg = box.querySelector("img");
+  let current = 0;
+  const show = (i) => {
+    const list = W.photos.gallery;
+    current = (i + list.length) % list.length; // wrap around both ways
+    boxImg.src = list[current].src;
+    boxImg.alt = list[current].alt;
+  };
+  $(".gallery").addEventListener("click", (e) => {
+    const item = e.target.closest(".gallery-item");
+    if (!item) return;
+    show(Number(item.dataset.index));
+    box.showModal();
+  });
+  box.querySelector(".prev").addEventListener("click", () => show(current - 1));
+  box.querySelector(".next").addEventListener("click", () => show(current + 1));
+  box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => e.target === box && box.close()); // click the backdrop to close
+  document.addEventListener("keydown", (e) => {
+    if (!box.open) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+
+  /* ---------- Countdown ---------- */
+  const target = new Date(W.date).getTime();
+  const tick = () => {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    $('[data-count="days"]').textContent = d;
+    $('[data-count="hours"]').textContent = h;
+    $('[data-count="minutes"]').textContent = m;
+  };
+  tick();
+  setInterval(tick, 30000);
+
+  /* ---------- Nav ---------- */
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  const toggle = $(".nav-toggle");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "Close" : "Menu";
+  });
+  nav.querySelectorAll(".nav-links a").forEach((a) =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.textContent = "Menu";
+    })
+  );
+
+  /* ---------- Scroll reveal ---------- */
+  document.querySelectorAll(".section > h2, .section > .eyebrow, .section > .narrow, .rsvp-form, .venue-grid, .venue-tabs, .dress, .verse > *").forEach((el) => el.classList.add("reveal"));
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* ---------- RSVP ---------- */
+  const form = $("#rsvp-form");
+  const status = $(".form-status");
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    status.className = "form-status";
+    if (!form.checkValidity()) {
+      status.textContent = "Merci d'indiquer votre nom, votre email et si vous serez présent(e).";
+      status.classList.add("error");
+      return;
+    }
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    status.textContent = "Envoi en cours…";
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Une erreur est survenue.");
+      form.reset();
+      status.textContent = "Merci ! Votre réponse a bien été reçue.";
+    } catch (err) {
+      status.textContent = `${err.message} Réessayez, ou contactez Fabrice ou Willy.`;
+      status.classList.add("error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();

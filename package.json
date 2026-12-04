@@ -1,0 +1,12 @@
+{
+  "name": "wedding",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx --yes serve .",
+    "dev": "npx --yes vercel dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
