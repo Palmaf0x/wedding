@@ -39,9 +39,12 @@ export default async function handler(req, res) {
     const upstream = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...result.data, receivedAt: new Date().toISOString() }),
+      // RSVP_SECRET proves to the Apps Script that the request really comes from this function.
+      body: JSON.stringify({ ...result.data, receivedAt: new Date().toISOString(), secret: process.env.RSVP_SECRET }),
     });
-    if (!upstream.ok) throw new Error(`Webhook responded ${upstream.status}`);
+    // Apps Script always answers HTTP 200, so the real status is in the JSON body.
+    const reply = await upstream.json().catch(() => ({}));
+    if (!upstream.ok || !reply.ok) throw new Error(`Webhook refused: ${upstream.status} ${reply.error || ""}`);
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("RSVP forward failed:", err);
