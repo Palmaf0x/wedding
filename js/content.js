@@ -47,6 +47,7 @@ window.WEDDING = {
       { src: "assets/photos/officiant.jpg", alt: "Les mariés avec l'officiant d'état civil", caption: "Officiant d'état civil", featured: true },
       { src: "assets/photos/toast.jpg", alt: "Le toast des mariés" },
       { src: "assets/photos/belvedere.jpg", alt: "Main dans la main au belvédère" },
+      { src: "assets/photos/centre-emci.jpg", alt: "Les mariés devant le Centre EMCI", caption: "Visite du centre EMCI" },
       { src: "assets/photos/joie-nb.jpg", alt: "Les bras levés, en noir et blanc" },
       { src: "assets/photos/lui.jpg", alt: "Lui, élégant" },
     ],
