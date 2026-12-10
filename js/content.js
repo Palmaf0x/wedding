@@ -108,6 +108,16 @@ window.WEDDING = {
   ],
 
   // Each event points at a venue by id (see venues below).
+  // Urielle's drawings, shown after the story. Click one to see it large.
+  drawings: {
+    intro: "Quand Urielle vivait à Toronto, elle dessinait des pages pour Christel et les lui envoyait. Les voici.",
+    items: [
+      { src: "assets/photos/dessin-notre-histoire.jpg", ratio: 0.774, alt: "Dessin : notre histoire, du premier message au mariage", caption: "Notre histoire" },
+      { src: "assets/photos/dessin-ingenieur.jpg", ratio: 1.348, alt: "Dessin : la clé, le bécher et l'ordinateur de l'ingénieur Christel", caption: "Pour mon ingénieur" },
+      { src: "assets/photos/dessin-je-pense-a-toi.jpg", ratio: 1, alt: "Dessin : un électrocardiogramme et un cœur, « Je pense à toi »", caption: "Je pense à toi" },
+    ],
+  },
+
   events: [
     { day: "24", month: "décembre 2026", weekday: "Jeudi", time: "14h00", title: "Dot", venue: "dot" },
     { day: "26", month: "décembre 2026", weekday: "Samedi", time: "14h00", title: "Bénédiction nuptiale", venue: "prodiges" },

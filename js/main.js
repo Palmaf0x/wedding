@@ -40,6 +40,7 @@
     verseRef: W.verse.ref,
     registryIntro: W.registry.intro,
     lodgingText: W.lodging.text,
+    drawingsIntro: W.drawings?.intro,
   };
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.dataset.bind;
@@ -136,6 +137,22 @@
         )
         .join(""),
 
+    // Each drawing's flex-grow is its width/height ratio, so all three
+    // end up the same height on one row whatever their shape.
+    drawings: () => {
+      const items = W.drawings?.items || [];
+      if (items.length) $("#dessins").hidden = false;
+      return items
+        .map(
+          (d, i) => `<figure class="drawing reveal" style="--ratio: ${d.ratio || 1}">
+            <button class="drawing-paper" data-index="${i}" aria-label="Agrandir : ${esc(d.alt)}">
+              <img src="${esc(d.src)}" alt="${esc(d.alt)}" loading="lazy"></button>
+            ${d.caption ? `<figcaption>${esc(d.caption)}</figcaption>` : ""}
+          </figure>`
+        )
+        .join("");
+    },
+
     gallery: () => {
       if (W.photos.gallery.length) $("#gallery").hidden = false;
       return W.photos.gallery
@@ -211,20 +228,24 @@
   const boxImg = box.querySelector("img");
   const boxCaption = box.querySelector("figcaption");
   let current = 0;
+  let list = W.photos.gallery; // which set of images the arrows step through
   const show = (i) => {
-    const list = W.photos.gallery;
     current = (i + list.length) % list.length; // wrap around both ways
     boxImg.src = list[current].src;
     boxImg.alt = list[current].alt;
     boxCaption.textContent = list[current].caption || "";
     boxCaption.hidden = !list[current].caption;
   };
-  $("#gallery").addEventListener("click", (e) => {
-    const item = e.target.closest("[data-index]");
-    if (!item) return;
-    show(Number(item.dataset.index));
-    box.showModal();
-  });
+  const openFrom = (section, images) =>
+    $(section).addEventListener("click", (e) => {
+      const item = e.target.closest("[data-index]");
+      if (!item) return;
+      list = images;
+      show(Number(item.dataset.index));
+      box.showModal();
+    });
+  openFrom("#gallery", W.photos.gallery);
+  if (W.drawings) openFrom("#dessins", W.drawings.items);
   box.querySelector(".prev").addEventListener("click", () => show(current - 1));
   box.querySelector(".next").addEventListener("click", () => show(current + 1));
   box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
