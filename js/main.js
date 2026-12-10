@@ -74,7 +74,11 @@
               <span class="year">${esc(s.label)}</span>
               <h3>${esc(s.title)}</h3>
               <div class="chapter-body">${shown}</div>
-              ${rest ? `<div class="chapter-more" id="more-${i}" hidden>${rest}</div>
+              ${s.highlight ? `<figure class="chapter-highlight">
+               <span class="highlight-frame"><img src="${esc(s.highlight.src)}" alt="${esc(s.highlight.alt)}" loading="lazy"></span>
+               ${s.highlight.caption ? `<figcaption>${esc(s.highlight.caption)}</figcaption>` : ""}
+             </figure>` : ""}
+             ${rest ? `<div class="chapter-more" id="more-${i}" hidden>${rest}</div>
                 <button class="read-more" aria-expanded="false" aria-controls="more-${i}">Lire la suite</button>` : ""}
             </div>
           </li>`;

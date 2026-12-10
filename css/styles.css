@@ -166,6 +166,22 @@ em { font-style: italic; color: var(--gold); }
 .chapter-text .year { font-family: var(--serif); font-size: 1.25rem; color: var(--gold-text); letter-spacing: 0.1em; }
 .chapter-text h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.25rem 0 1rem; }
 .chapter-text { padding-top: 1rem; }
+/* A second photo inside a chapter, framed in gold with its caption */
+.chapter-highlight { position: relative; width: min(19rem, 100%); margin: 2.25rem 0 1rem 0.9rem; }
+.highlight-frame { position: relative; display: block; }
+.highlight-frame::before {
+  content: ""; position: absolute; inset: -0.9rem 0.9rem 0.9rem -0.9rem; border: 1px solid var(--gold); pointer-events: none;
+}
+.chapter-highlight img {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%;
+  box-shadow: 0 24px 50px -28px rgba(10, 51, 38, 0.55);
+}
+.chapter-highlight figcaption {
+  margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--emerald);
+}
+.chapter-highlight figcaption::before {
+  content: ""; display: inline-block; vertical-align: middle; width: 1.75rem; height: 1px; margin-right: 0.6rem; background: var(--gold);
+}
 .chapter-body p, .chapter-more p { color: #3d4a43; font-size: 1.02rem; line-height: 1.85; max-width: 34rem; margin-bottom: 1.1rem; }
 /* Drop cap on each chapter's first paragraph, like a printed book */
 .chapter-body p:first-child::first-letter {
@@ -383,5 +399,7 @@ em { font-style: italic; color: var(--gold); }
   .arch { max-width: 22rem; width: 100%; justify-self: center; }
   .chapter-text { text-align: center; }
   .chapter-text p { margin: 0 auto 1.1rem; }
+  .chapter-highlight { margin: 2.25rem auto 1rem; }
+  .chapter-highlight figcaption { text-align: center; }
   .venue-grid { grid-template-columns: 1fr; }
 }

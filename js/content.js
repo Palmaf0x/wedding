@@ -47,7 +47,6 @@ window.WEDDING = {
       { src: "assets/photos/officiant.jpg", alt: "Les mariés avec l'officiant d'état civil", caption: "Officiant d'état civil", featured: true },
       { src: "assets/photos/toast.jpg", alt: "Le toast des mariés" },
       { src: "assets/photos/belvedere.jpg", alt: "Main dans la main au belvédère" },
-      { src: "assets/photos/centre-emci.jpg", alt: "Les mariés devant le Centre EMCI", caption: "Visite du centre EMCI" },
       { src: "assets/photos/joie-nb.jpg", alt: "Les bras levés, en noir et blanc" },
       { src: "assets/photos/lui.jpg", alt: "Lui, élégant" },
     ],
@@ -56,6 +55,7 @@ window.WEDDING = {
   // Each chapter: a label, a title, a photo, and its paragraphs.
   // A paragraph written as { quote: "..." } is shown as a gold pull quote.
   // Chapters with more than 3 paragraphs get a "Lire la suite" button.
+  // highlight: { src, alt, caption } adds a framed photo under the text.
   story: [
     {
       label: "Chapitre I · Septembre 2025",
@@ -76,6 +76,7 @@ window.WEDDING = {
       label: "Chapitre II",
       title: "Nos aventures",
       photo: "assets/photos/quebec-chutes.jpg",
+      highlight: { src: "assets/photos/centre-emci.jpg", alt: "Les mariés devant le Centre EMCI", caption: "Visite du centre EMCI" },
       paragraphs: [
         "Notre première escapade nous a conduits aux chutes du Niagara, suivie d'une belle découverte du Vieux-Québec et des chutes Montmorency. Nous avons ensuite prolongé nos découvertes par une visite au siège d'EMCI TV.",
         "De ces escapades, nous gardons bien plus que de jolies photos. Nous nous souvenons des découvertes partagées, des fous rires, des petits jeux, des pauses gourmandes autour de quelques sucreries et de ces conversations qui rendent chaque moment encore plus agréable. Nous avons cette joie de pouvoir être nous-mêmes, de nous amuser et de savourer ensemble les petites choses qui font le bonheur d'être à deux.",
