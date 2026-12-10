@@ -148,7 +148,10 @@ em { font-style: italic; color: var(--gold); }
 
 /* Story: zig-zag chapters with arch-framed photos */
 .timeline { list-style: none; display: grid; gap: clamp(4rem, 10vw, 7rem); max-width: 60rem; }
-.chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; text-align: left; }
+/* Long chapters: text column a bit wider, photo stays in view while you read (sticky). */
+.chapter { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; text-align: left; }
+.chapter:nth-child(even) { grid-template-columns: 1.1fr 0.9fr; }
+.chapter .arch { position: sticky; top: 6rem; }
 .chapter:nth-child(even) .arch { order: 2; }
 .arch {
   position: relative; aspect-ratio: 4 / 5;
@@ -162,7 +165,26 @@ em { font-style: italic; color: var(--gold); }
 .chapter:hover .arch img { transform: scale(1.04); }
 .chapter-text .year { font-family: var(--serif); font-size: 1.25rem; color: var(--gold-text); letter-spacing: 0.1em; }
 .chapter-text h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.25rem 0 1rem; }
-.chapter-text p { color: var(--muted); max-width: 26rem; }
+.chapter-text { padding-top: 1rem; }
+.chapter-body p, .chapter-more p { color: #3d4a43; font-size: 1.02rem; line-height: 1.85; max-width: 34rem; margin-bottom: 1.1rem; }
+/* Drop cap on each chapter's first paragraph, like a printed book */
+.chapter-body p:first-child::first-letter {
+  font-family: var(--serif); float: left; font-size: 3.6rem; line-height: 0.85;
+  padding: 0.35rem 0.6rem 0 0; color: var(--gold-text);
+}
+.pull {
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.4;
+  color: var(--emerald); border-left: 2px solid var(--gold); padding: 0.25rem 0 0.25rem 1.25rem; margin: 1.75rem 0;
+  max-width: 32rem;
+}
+.read-more {
+  font: 500 0.75rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+  background: none; border: 0; border-bottom: 1px solid var(--gold); color: var(--emerald);
+  padding: 0.4rem 0; margin-top: 0.25rem;
+}
+.read-more:hover { color: var(--gold-text); }
+.chapter-more:not([hidden]) { animation: unfold 0.8s var(--ease); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-8px); } }
 
 /* Full-width photo band */
 .band { position: relative; height: clamp(22rem, 60vh, 38rem); overflow: hidden; display: grid; place-items: center; }
@@ -323,9 +345,11 @@ em { font-style: italic; color: var(--gold); }
   .hero-content { padding: 6rem 1.5rem 4rem; min-height: 100svh; display: grid; align-content: center; }
   .countdown { gap: 1.5rem; }
   .chapter, .chapter:nth-child(even) { grid-template-columns: 1fr; }
+  .chapter .arch { position: relative; top: 0; }
+  .chapter-body p, .chapter-more p, .pull { text-align: left; }
   .chapter:nth-child(even) .arch { order: 0; }
   .arch { max-width: 22rem; width: 100%; justify-self: center; }
   .chapter-text { text-align: center; }
-  .chapter-text p { margin: 0 auto; }
+  .chapter-text p { margin: 0 auto 1.1rem; }
   .venue-grid { grid-template-columns: 1fr; }
 }

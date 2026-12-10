@@ -59,19 +59,28 @@
   /* ---------- List renderers ---------- */
   const render = {
     // Zig-zag chapters: CSS flips every other one so photo and text alternate sides.
-    story: () =>
-      W.story
-        .map(
-          (s) => `<li class="chapter reveal">
+    // Long chapters show the first PREVIEW paragraphs; the rest sits behind "Lire la suite".
+    story: () => {
+      const PREVIEW = 3;
+      const para = (p) =>
+        typeof p === "string" ? `<p>${esc(p)}</p>` : `<blockquote class="pull">${esc(p.quote)}</blockquote>`;
+      return W.story
+        .map((s, i) => {
+          const shown = s.paragraphs.slice(0, PREVIEW).map(para).join("");
+          const rest = s.paragraphs.slice(PREVIEW).map(para).join("");
+          return `<li class="chapter reveal">
             ${s.photo ? `<figure class="arch"><img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy"></figure>` : ""}
             <div class="chapter-text">
-              <span class="year">${esc(s.year)}</span>
+              <span class="year">${esc(s.label)}</span>
               <h3>${esc(s.title)}</h3>
-              <p>${esc(s.text)}</p>
+              <div class="chapter-body">${shown}</div>
+              ${rest ? `<div class="chapter-more" id="more-${i}" hidden>${rest}</div>
+                <button class="read-more" aria-expanded="false" aria-controls="more-${i}">Lire la suite</button>` : ""}
             </div>
-          </li>`
-        )
-        .join(""),
+          </li>`;
+        })
+        .join("");
+    },
 
     band: () =>
       W.photos.band
@@ -145,7 +154,7 @@
     $('[data-render="venueDetails"]').innerHTML = `
       <h3>${esc(v.name)}</h3>
       <p>${esc(v.address)}</p>
-      <p class="muted">${esc(v.notes)}</p>
+      ${v.notes ? `<p class="muted">${esc(v.notes)}</p>` : ""}
       <div class="gps-actions">
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
         <a class="btn btn-outline" href="${esc(v.shareUrl || `https://www.google.com/maps/search/?api=1&query=${q}`)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
@@ -161,6 +170,19 @@
     const el = e.target.closest("[data-venue]");
     if (el) selectVenue(el.dataset.venue);
   });
+
+  /* ---------- Story: "Lire la suite" ---------- */
+  document.querySelectorAll(".read-more").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const more = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = more.hidden; // currently hidden -> we are opening it
+      more.hidden = !open;
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "Réduire" : "Lire la suite";
+      // When collapsing a long chapter, bring its title back into view.
+      if (!open) btn.closest(".chapter").scrollIntoView({ block: "start" });
+    })
+  );
 
   /* ---------- Lightbox ---------- */
   const box = $(".lightbox");

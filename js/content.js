@@ -15,7 +15,7 @@ window.WEDDING = {
   date: "2026-12-26T14:00:00+01:00",
   dateLabel: "24 & 26 décembre 2026",
   cityLabel: "Yaoundé, Cameroun",
-  rsvpDeadline: "[date limite à confirmer]",
+  rsvpDeadline: "18 décembre 2026",
 
   verse: {
     title: "Ében-Ézer",
@@ -45,29 +45,74 @@ window.WEDDING = {
     ],
   },
 
-  // Each chapter gets a photo. Years and texts are placeholders for the couple to fill in.
+  // Each chapter: a label, a title, a photo, and its paragraphs.
+  // A paragraph written as { quote: "..." } is shown as a gold pull quote.
+  // Chapters with more than 3 paragraphs get a "Lire la suite" button.
   story: [
-    { year: "[2019]", title: "Nous deux", text: "[Quelques phrases sur votre rencontre.]", photo: "assets/photos/nous-deux.jpg" },
-    { year: "[2024]", title: "Nos aventures", text: "[Le Québec, les chutes, les souvenirs que vous aimez.]", photo: "assets/photos/quebec-chutes.jpg" },
-    { year: "[2025]", title: "La demande", text: "[Un cœur de fleurs, une question… et un grand oui.]", photo: "assets/photos/la-demande.jpg" },
-    { year: "[2026]", title: "Le premier « oui »", text: "[À confirmer : mariage civil ? Racontez ce moment.]", photo: "assets/photos/signature.jpg" },
+    {
+      label: "Chapitre I · Septembre 2025",
+      title: "Là où tout a commencé…",
+      photo: "assets/photos/nous-deux.jpg",
+      paragraphs: [
+        "Septembre 2025. Nous avions déjà appris à nous connaître au fil de nos conversations téléphoniques, mais il nous restait encore à découvrir ce que donnerait une rencontre en personne. C'est au Centre Rideau, à Ottawa, que ce premier rendez-vous eut lieu.",
+        "Et quelle belle surprise ! Dès les premiers instants, une complicité naturelle s'est installée entre nous. Les échanges étaient fluides, les conversations interminables et le temps semblait passer bien trop vite. Autour d'un repas chinois, nous avons partagé bien plus qu'un simple déjeuner : un moment de découverte, de rires et de rapprochement.",
+        "Nous avions presque le réflexe de vouloir arrêter le temps. Les photos s'enchaînaient, comme si nous savions déjà que ces instants auraient une valeur particulière dans les souvenirs que nous allions construire. Nous voulions tout garder, chaque image, chaque sourire, chaque petit moment de cette journée.",
+        "Christel avait même pensé à apporter une attention particulière : un chapeau identique au sien pour Urielle. Nous voilà déjà assortis ! Et lorsque la température s'est faite plus fraîche, il lui a naturellement proposé son pull. Ces gestes, simples en apparence, n'ont pas échappé à Urielle. Elle découvrait déjà chez Christel un homme attentionné, protecteur, doté d'un véritable sens de l'écoute et de cette présence rassurante qui la marquait tant.",
+        "Au moment de nous quitter, nous avions déjà hâte de nous retrouver le lendemain, à l'occasion d'un programme de prière qui accueillait l'évangéliste Chris NDIKUMANA (Kanguka). Mais avant même de nous séparer, une parole allait particulièrement marquer cette soirée. Christel confia à Urielle que, si les choses continuaient ainsi, il ne souhaitait pas que leurs fiançailles tardent. Une intention exprimée dès les premiers jours, qu'il allait par la suite honorer.",
+        "Aujourd'hui, lorsque nous repensons à cette journée, nous retrouvons avec tendresse ces petits détails qui nous font sourire : un repas chinois, des photos à n'en plus finir, deux chapeaux identiques et un pull prêté pour affronter le froid d'Ottawa.",
+        "Nous ne savions pas encore tout ce que les jours à venir nous réserveraient, mais nous étions loin d'imaginer que cette première rencontre deviendrait le premier chapitre d'une si belle aventure.",
+        "Et pour cette histoire, pour le chemin parcouru et pour celui qui s'ouvre devant nous, nous rendons grâce à Dieu.",
+      ],
+    },
+    {
+      label: "Chapitre II",
+      title: "Nos aventures",
+      photo: "assets/photos/quebec-chutes.jpg",
+      paragraphs: [
+        "Notre première escapade nous a conduits aux chutes du Niagara, suivie d'une belle découverte du Vieux-Québec et des chutes Montmorency. Nous avons ensuite prolongé nos découvertes par une visite au siège d'EMCI TV.",
+        "De ces escapades, nous gardons bien plus que de jolies photos. Nous nous souvenons des découvertes partagées, des fous rires, des petits jeux, des pauses gourmandes autour de quelques sucreries et de ces conversations qui rendent chaque moment encore plus agréable. Nous avons cette joie de pouvoir être nous-mêmes, de nous amuser et de savourer ensemble les petites choses qui font le bonheur d'être à deux.",
+      ],
+    },
+    {
+      label: "Chapitre III · 3 septembre",
+      title: "La demande",
+      photo: "assets/photos/la-demande.jpg",
+      paragraphs: [
+        "Le 3 septembre, jour de l'anniversaire d'Urielle, Christel avait préparé une surprise bien particulière. En coulisses, tout avait été soigneusement organisé avec la complicité de leurs proches, sans qu'Urielle ne se doute de ce qui l'attendait.",
+        "La surprise fut une réussite ! Ce qui devait être une belle célébration d'anniversaire s'est transformé en un souvenir encore plus précieux. Un cœur de fleurs, une question inattendue et, au milieu de l'émotion, un grand « OUI » !",
+        "Une date, deux occasions de célébrer et un souvenir que nous garderons précieusement.",
+      ],
+    },
+    {
+      label: "Chapitre IV",
+      title: "Le premier « oui »",
+      photo: "assets/photos/signature.jpg",
+      paragraphs: [
+        "Lorsque nous repensons à notre histoire, nous ne pouvons que rendre grâce à Dieu. De nos premiers échanges jusqu'à cet engagement, nous avons vu Sa main à chaque étape du processus. Nous avons été témoins de Son amour, de Sa grâce et surtout de Son intention dans la manière dont Il a conduit notre histoire. Rien n'a été laissé au hasard. À travers les rencontres, les circonstances et les différentes étapes de notre parcours, nous avons vu Sa fidélité se manifester et Son œuvre prendre forme dans nos vies.",
+        "Ce mariage civil représente bien plus qu'une union célébrée : il est une nouvelle occasion de témoigner de la bonté de Dieu et de reconnaître Celui qui nous a conduits jusqu'ici.",
+        "La cérémonie a été célébrée par la pasteure Vanessa Turpin, accompagnée de son époux, le pasteur Mathieu Turpin. Leur présence et la bénédiction qu'ils ont prononcée sur notre union ont été pour nous une véritable grâce. Nous avons particulièrement apprécié de pouvoir vivre ce moment avec eux et de recevoir leur bénédiction au commencement de notre vie d'époux.",
+        { quote: "Ében-Ézer : jusqu'ici, l'Éternel nous a secourus." },
+        "Ce premier « oui » est chargé de reconnaissance. Il nous rappelle le chemin parcouru, les grâces reçues et toutes ces attentions de Dieu qui, parfois dans les détails les plus simples, nous ont rappelé combien Il était présent et intentionnel dans notre histoire. Nous regardons le chemin parcouru avec gratitude et celui qui s'ouvre devant nous avec confiance, sachant que Celui qui a commencé cette œuvre saura nous accompagner dans la suite.",
+        "À Dieu seul reviennent toute la gloire et toute la reconnaissance. Si nous sommes arrivés jusqu'ici, c'est par Son amour et par Sa grâce.",
+      ],
+    },
   ],
 
   // Each event points at a venue by id (see venues below).
   events: [
     { day: "24", month: "décembre 2026", weekday: "Jeudi", time: "14h00", title: "Dot", venue: "dot" },
     { day: "26", month: "décembre 2026", weekday: "Samedi", time: "14h00", title: "Bénédiction nuptiale", venue: "prodiges" },
-    { day: "26", month: "décembre 2026", weekday: "Samedi", time: "[heure à confirmer]", title: "Cocktail dînatoire", venue: "prodiges" },
+    { day: "26", month: "décembre 2026", weekday: "Samedi", time: "Juste après la bénédiction", title: "Cocktail dînatoire", venue: "prodiges" },
   ],
 
   venues: [
     {
       id: "dot",
       name: "Ngousso · Hôpital Général",
-      address: "Quartier Ngousso, près de l'Hôpital Général, Yaoundé",
+      address: "Ngousso, Hôpital Général : entrée pharmacie bleue",
       mapQuery: "Hôpital Général de Yaoundé, Ngousso",
       shareUrl: "", // paste a Google Maps share link here for an exact pin
-      notes: "[Repère précis du lieu de la Dot à confirmer.]",
+      notes: "Domicile des parents de la mariée.",
     },
     {
       id: "prodiges",
@@ -75,7 +120,7 @@ window.WEDDING = {
       address: "Carrefour Monti, Yaoundé",
       mapQuery: "Prodiges Hôtel, Yaoundé, Cameroun",
       shareUrl: "https://share.google/LWtVq31PT44wWwgu8",
-      notes: "[Parking, repères pour trouver l'hôtel, conseils taxi…]",
+      notes: "",
     },
   ],
 
