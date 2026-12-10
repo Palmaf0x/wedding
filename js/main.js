@@ -122,7 +122,8 @@
       return W.photos.gallery
         .map(
           (p, i) => `<button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}">
-            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>`
+            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">
+            ${p.caption ? `<span class="gallery-caption">${esc(p.caption)}</span>` : ""}</button>`
         )
         .join("");
     },
@@ -187,12 +188,15 @@
   /* ---------- Lightbox ---------- */
   const box = $(".lightbox");
   const boxImg = box.querySelector("img");
+  const boxCaption = box.querySelector("figcaption");
   let current = 0;
   const show = (i) => {
     const list = W.photos.gallery;
     current = (i + list.length) % list.length; // wrap around both ways
     boxImg.src = list[current].src;
     boxImg.alt = list[current].alt;
+    boxCaption.textContent = list[current].caption || "";
+    boxCaption.hidden = !list[current].caption;
   };
   $(".gallery").addEventListener("click", (e) => {
     const item = e.target.closest(".gallery-item");
