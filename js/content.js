@@ -164,7 +164,13 @@ window.WEDDING = {
   ],
 
   registry: {
-    intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, notre liste est sur Amazon, et les cadeaux nous sont livrés directement.",
+    intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, voici comment faire.",
+    // Shown as numbered steps above the button.
+    steps: [
+      "Ouvrez notre liste sur Amazon.ca et choisissez un cadeau.",
+      "À la livraison, gardez l'adresse de notre liste : elle reste masquée, et Amazon nous l'envoie directement chez nous, au Canada.",
+      "Rien à apporter le jour J. Ajoutez un message cadeau pour que nous sachions de qui il vient.",
+    ],
     links: [
       { label: "Voir notre liste sur Amazon", url: "https://www.amazon.ca/wedding/guest-view/Y5H20YBZEAP8" },
     ],

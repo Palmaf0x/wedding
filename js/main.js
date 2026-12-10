@@ -171,7 +171,8 @@
 
     registry: () => {
       if (W.registry.links.length) $("#registry").hidden = false;
-      return W.registry.links
+      const steps = (W.registry.steps || []).map((s) => `<li>${esc(s)}</li>`).join("");
+      return (steps ? `<ol class="registry-steps">${steps}</ol>` : "") + W.registry.links
         .map((l) =>
           l.url
             ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
