@@ -40,6 +40,7 @@
     verseRef: W.verse.ref,
     registryIntro: W.registry.intro,
     lodgingText: W.lodging.text,
+    drawingsIntro: W.drawings?.intro,
   };
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.dataset.bind;
@@ -59,19 +60,32 @@
   /* ---------- List renderers ---------- */
   const render = {
     // Zig-zag chapters: CSS flips every other one so photo and text alternate sides.
-    story: () =>
-      W.story
-        .map(
-          (s) => `<li class="chapter reveal">
+    // Long chapters show the first PREVIEW paragraphs; the rest sits behind "Lire la suite".
+    story: () => {
+      const PREVIEW = 3;
+      const para = (p) =>
+        typeof p === "string" ? `<p>${esc(p)}</p>` : `<blockquote class="pull">${esc(p.quote)}</blockquote>`;
+      return W.story
+        .map((s, i) => {
+          const shown = s.paragraphs.slice(0, PREVIEW).map(para).join("");
+          const rest = s.paragraphs.slice(PREVIEW).map(para).join("");
+          return `<li class="chapter reveal">
             ${s.photo ? `<figure class="arch"><img src="${esc(s.photo)}" alt="${esc(s.title)}" loading="lazy"></figure>` : ""}
             <div class="chapter-text">
-              <span class="year">${esc(s.year)}</span>
+              <span class="year">${esc(s.label)}</span>
               <h3>${esc(s.title)}</h3>
-              <p>${esc(s.text)}</p>
+              <div class="chapter-body">${shown}</div>
+              ${s.highlight ? `<figure class="chapter-highlight">
+               <span class="highlight-frame"><img src="${esc(s.highlight.src)}" alt="${esc(s.highlight.alt)}" loading="lazy"></span>
+               ${s.highlight.caption ? `<figcaption>${esc(s.highlight.caption)}</figcaption>` : ""}
+             </figure>` : ""}
+             ${rest ? `<div class="chapter-more" id="more-${i}" hidden>${rest}</div>
+                <button class="read-more" aria-expanded="false" aria-controls="more-${i}">Lire la suite</button>` : ""}
             </div>
-          </li>`
-        )
-        .join(""),
+          </li>`;
+        })
+        .join("");
+    },
 
     band: () =>
       W.photos.band
@@ -108,12 +122,46 @@
 
     contacts: () => W.contacts.map(contactCard).join(""),
 
+    // Featured photos keep their index in W.photos.gallery, so the lightbox
+    // still steps through every photo in the order of content.js.
+    galleryFeatured: () =>
+      W.photos.gallery
+        .map((p, i) => ({ ...p, i }))
+        .filter((p) => p.featured)
+        .map(
+          (p) => `<figure class="featured-photo reveal">
+            <button class="featured-frame" data-index="${p.i}" aria-label="Agrandir : ${esc(p.alt)}">
+              <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>
+            ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
+          </figure>`
+        )
+        .join(""),
+
+    // Each drawing's flex-grow is its width/height ratio, so all three
+    // end up the same height on one row whatever their shape.
+    drawings: () => {
+      const items = W.drawings?.items || [];
+      if (items.length) $("#dessins").hidden = false;
+      return items
+        .map(
+          (d, i) => `<figure class="drawing reveal" style="--ratio: ${d.ratio || 1}">
+            <button class="drawing-paper" data-index="${i}" aria-label="Agrandir : ${esc(d.alt)}">
+              <img src="${esc(d.src)}" alt="${esc(d.alt)}" loading="lazy"></button>
+            ${d.caption ? `<figcaption>${esc(d.caption)}</figcaption>` : ""}
+          </figure>`
+        )
+        .join("");
+    },
+
     gallery: () => {
       if (W.photos.gallery.length) $("#gallery").hidden = false;
       return W.photos.gallery
+        .map((p, i) => ({ ...p, i }))
+        .filter((p) => !p.featured)
         .map(
-          (p, i) => `<button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}">
-            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>`
+          (p) => `<button class="gallery-item reveal" data-index="${p.i}" aria-label="Agrandir : ${esc(p.alt)}">
+            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">
+            ${p.caption ? `<span class="gallery-caption">${esc(p.caption)}</span>` : ""}</button>`
         )
         .join("");
     },
@@ -123,7 +171,8 @@
 
     registry: () => {
       if (W.registry.links.length) $("#registry").hidden = false;
-      return W.registry.links
+      const steps = (W.registry.steps || []).map((s) => `<li>${esc(s)}</li>`).join("");
+      return (steps ? `<ol class="registry-steps">${steps}</ol>` : "") + W.registry.links
         .map((l) =>
           l.url
             ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
@@ -145,7 +194,7 @@
     $('[data-render="venueDetails"]').innerHTML = `
       <h3>${esc(v.name)}</h3>
       <p>${esc(v.address)}</p>
-      <p class="muted">${esc(v.notes)}</p>
+      ${v.notes ? `<p class="muted">${esc(v.notes)}</p>` : ""}
       <div class="gps-actions">
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Itinéraire depuis ma position</a>
         <a class="btn btn-outline" href="${esc(v.shareUrl || `https://www.google.com/maps/search/?api=1&query=${q}`)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
@@ -162,22 +211,42 @@
     if (el) selectVenue(el.dataset.venue);
   });
 
+  /* ---------- Story: "Lire la suite" ---------- */
+  document.querySelectorAll(".read-more").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const more = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = more.hidden; // currently hidden -> we are opening it
+      more.hidden = !open;
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "Réduire" : "Lire la suite";
+      // When collapsing a long chapter, bring its title back into view.
+      if (!open) btn.closest(".chapter").scrollIntoView({ block: "start" });
+    })
+  );
+
   /* ---------- Lightbox ---------- */
   const box = $(".lightbox");
   const boxImg = box.querySelector("img");
+  const boxCaption = box.querySelector("figcaption");
   let current = 0;
+  let list = W.photos.gallery; // which set of images the arrows step through
   const show = (i) => {
-    const list = W.photos.gallery;
     current = (i + list.length) % list.length; // wrap around both ways
     boxImg.src = list[current].src;
     boxImg.alt = list[current].alt;
+    boxCaption.textContent = list[current].caption || "";
+    boxCaption.hidden = !list[current].caption;
   };
-  $(".gallery").addEventListener("click", (e) => {
-    const item = e.target.closest(".gallery-item");
-    if (!item) return;
-    show(Number(item.dataset.index));
-    box.showModal();
-  });
+  const openFrom = (section, images) =>
+    $(section).addEventListener("click", (e) => {
+      const item = e.target.closest("[data-index]");
+      if (!item) return;
+      list = images;
+      show(Number(item.dataset.index));
+      box.showModal();
+    });
+  openFrom("#gallery", W.photos.gallery);
+  if (W.drawings) openFrom("#dessins", W.drawings.items);
   box.querySelector(".prev").addEventListener("click", () => show(current - 1));
   box.querySelector(".next").addEventListener("click", () => show(current + 1));
   box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
@@ -211,7 +280,7 @@
   toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.textContent = open ? "Fermer" : "Menu";
   });
   nav.querySelectorAll(".nav-links a").forEach((a) =>
     a.addEventListener("click", () => {

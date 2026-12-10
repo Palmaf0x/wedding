@@ -42,6 +42,7 @@
     <li><a href="#lieu">Lieu &amp; GPS</a></li>
     <li><a href="#hebergement">Hébergement</a></li>
     <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#registry">Cadeaux</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#rsvp" class="nav-cta">RSVP</a></li>
   </ul>
@@ -87,6 +88,13 @@
     <ol class="timeline" data-render="story"></ol>
   </section>
 
+  <section id="dessins" class="section" hidden>
+    <p class="eyebrow">Depuis Toronto</p>
+    <h2>Les dessins d'<em>Urielle</em></h2>
+    <p class="narrow" data-bind="drawingsIntro"></p>
+    <div class="drawings" data-render="drawings"></div>
+  </section>
+
   <section id="programme" class="section section-tint">
     <p class="eyebrow">Le grand jour</p>
     <h2>Le <em>programme</em></h2>
@@ -120,6 +128,7 @@
   <section id="gallery" class="section" hidden>
     <p class="eyebrow">Souvenirs</p>
     <h2>Galerie</h2>
+    <div class="gallery-featured" data-render="galleryFeatured"></div>
     <div class="gallery" data-render="gallery"></div>
   </section>
 
@@ -175,7 +184,7 @@
 <dialog class="lightbox" aria-label="Photo agrandie">
   <button class="lightbox-close" aria-label="Fermer">×</button>
   <button class="lightbox-nav prev" aria-label="Photo précédente">‹</button>
-  <img alt="">
+  <figure><img alt=""><figcaption hidden></figcaption></figure>
   <button class="lightbox-nav next" aria-label="Photo suivante">›</button>
 </dialog>
 
