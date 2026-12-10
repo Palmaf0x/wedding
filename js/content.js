@@ -164,9 +164,9 @@ window.WEDDING = {
   ],
 
   registry: {
-    intro: "[Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques idées.]",
+    intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, notre liste est sur Amazon, et les cadeaux nous sont livrés directement.",
     links: [
-      // { label: "Liste de mariage", url: "https://..." },
+      { label: "Voir notre liste sur Amazon", url: "https://www.amazon.ca/wedding/guest-view/Y5H20YBZEAP8" },
     ],
   },
 };

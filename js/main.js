@@ -279,7 +279,7 @@
   toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.textContent = open ? "Fermer" : "Menu";
   });
   nav.querySelectorAll(".nav-links a").forEach((a) =>
     a.addEventListener("click", () => {
