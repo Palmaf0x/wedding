@@ -117,11 +117,28 @@
 
     contacts: () => W.contacts.map(contactCard).join(""),
 
+    // Featured photos keep their index in W.photos.gallery, so the lightbox
+    // still steps through every photo in the order of content.js.
+    galleryFeatured: () =>
+      W.photos.gallery
+        .map((p, i) => ({ ...p, i }))
+        .filter((p) => p.featured)
+        .map(
+          (p) => `<figure class="featured-photo reveal">
+            <button class="featured-frame" data-index="${p.i}" aria-label="Agrandir : ${esc(p.alt)}">
+              <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></button>
+            ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
+          </figure>`
+        )
+        .join(""),
+
     gallery: () => {
       if (W.photos.gallery.length) $("#gallery").hidden = false;
       return W.photos.gallery
+        .map((p, i) => ({ ...p, i }))
+        .filter((p) => !p.featured)
         .map(
-          (p, i) => `<button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}">
+          (p) => `<button class="gallery-item reveal" data-index="${p.i}" aria-label="Agrandir : ${esc(p.alt)}">
             <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">
             ${p.caption ? `<span class="gallery-caption">${esc(p.caption)}</span>` : ""}</button>`
         )
@@ -198,8 +215,8 @@
     boxCaption.textContent = list[current].caption || "";
     boxCaption.hidden = !list[current].caption;
   };
-  $(".gallery").addEventListener("click", (e) => {
-    const item = e.target.closest(".gallery-item");
+  $("#gallery").addEventListener("click", (e) => {
+    const item = e.target.closest("[data-index]");
     if (!item) return;
     show(Number(item.dataset.index));
     box.showModal();

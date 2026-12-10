@@ -28,7 +28,8 @@ window.WEDDING = {
     hero: "assets/photos/hero-demande.jpg",
     // Full-width photo band between "Programme" and "Lieu".
     band: { src: "assets/photos/quebec-chateau.jpg", caption: "Et l'aventure continue… à deux." },
-    // Add caption: "..." to show a label on the photo and in the enlarged view.
+    // caption: "..." shows a label on the photo and in the enlarged view.
+    // featured: true puts the photo large, above the rest of the gallery.
     gallery: [
       { src: "assets/photos/save-the-date.jpg", alt: "Le faire-part Save the Date" },
       { src: "assets/photos/mariee.jpg", alt: "La mariée, bouquet blanc à la main" },
@@ -38,9 +39,9 @@ window.WEDDING = {
       { src: "assets/photos/soiree.jpg", alt: "Sourires en soirée" },
       { src: "assets/photos/coeur-fleurs.jpg", alt: "Le cœur de fleurs blanches" },
       { src: "assets/photos/vieux-quebec.jpg", alt: "Dans les jardins du Vieux-Québec" },
-      { src: "assets/photos/temoins-maries.jpg", alt: "Les mariés entourés de leurs témoins", caption: "Les témoins des mariés" },
+      { src: "assets/photos/temoins-maries.jpg", alt: "Les mariés entourés de leurs témoins", caption: "Les témoins des mariés", featured: true },
       { src: "assets/photos/elle.jpg", alt: "Elle, rayonnante" },
-      { src: "assets/photos/officiant.jpg", alt: "Les mariés avec l'officiant d'état civil", caption: "Officiant d'état civil" },
+      { src: "assets/photos/officiant.jpg", alt: "Les mariés avec l'officiant d'état civil", caption: "Officiant d'état civil", featured: true },
       { src: "assets/photos/belvedere.jpg", alt: "Main dans la main au belvédère" },
       { src: "assets/photos/lui.jpg", alt: "Lui, élégant" },
     ],
