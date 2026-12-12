@@ -110,7 +110,6 @@ window.WEDDING = {
   // Each event points at a venue by id (see venues below).
   // Urielle's drawings, shown after the story. Click one to see it large.
   drawings: {
-    intro: "Quand Urielle vivait à Toronto, elle dessinait des pages pour Christel et les lui envoyait. Les voici.",
     // Christel's words about the drawings, shown below them. One string per paragraph.
     story: [
       "Durant notre processus, ces trois images ont fait partie de ces petites attentions qui rendaient nos moments encore plus beaux et donnaient une dimension particulière à notre histoire. À travers elles, Urielle savait transformer de simples illustrations en véritables messages d'amour, d'encouragement et de foi. Elles me rappellent cet amour qui me fortifiait dans les défis de mes études, de ma foi et de mon quotidien.",

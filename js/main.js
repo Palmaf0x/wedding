@@ -39,7 +39,6 @@
     verseText: W.verse.text,
     verseRef: W.verse.ref,
     lodgingText: W.lodging.text,
-    drawingsIntro: W.drawings?.intro,
   };
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.dataset.bind;
