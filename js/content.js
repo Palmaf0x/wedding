@@ -158,13 +158,17 @@ window.WEDDING = {
 
   faq: [
     { q: "Puis-je venir accompagné(e) ?", a: "[Votre invitation précise les personnes conviées. Contactez-nous en cas de doute.]" },
-    { q: "Les enfants sont-ils les bienvenus ?", a: "[Votre réponse ici.]" },
     { q: "Où dormir ?", a: "Des chambres sont réservables au Prodiges Hôtel auprès de Sandra (voir la rubrique Hébergement)." },
     { q: "J'ai des restrictions alimentaires", a: "Indiquez-les dans le formulaire RSVP, nous nous en occuperons." },
   ],
 
   registry: {
-    intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, voici comment faire.",
+    // One string per paragraph.
+    intro: [
+      "Votre présence à nos côtés est, avant tout, le plus beau des cadeaux.",
+      "Toutefois, si vous souhaitez témoigner votre affection à travers une attention particulière, nous avons préparé une petite liste de cadeaux pour vous inspirer.",
+      "Vous la trouverez en cliquant sur le lien ci-dessous. Merci de contribuer, à votre manière, à rendre cette belle aventure encore plus mémorable !",
+    ],
     // Shown as numbered steps above the button.
     steps: [
       "Ouvrez notre liste sur Amazon.ca et choisissez un cadeau.",

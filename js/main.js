@@ -38,7 +38,6 @@
     verseTitle: W.verse.title,
     verseText: W.verse.text,
     verseRef: W.verse.ref,
-    registryIntro: W.registry.intro,
     lodgingText: W.lodging.text,
     drawingsIntro: W.drawings?.intro,
   };
@@ -168,6 +167,8 @@
 
     faq: () =>
       W.faq.map((f) => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(""),
+
+    registryIntro: () => [].concat(W.registry.intro || []).map((p) => `<p>${esc(p)}</p>`).join(""),
 
     registry: () => {
       if (W.registry.links.length) $("#registry").hidden = false;
