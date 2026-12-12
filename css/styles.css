@@ -279,6 +279,10 @@ em { font-style: italic; color: var(--gold); }
 .card-actions { display: flex; gap: 0.5rem; justify-content: center; }
 
 /* Urielle's drawings: paper pages taped to the wall, all the same height */
+.drawings-story { max-width: 40rem; margin: 3.5rem auto 0; text-align: left; }
+.drawings-story:empty { display: none; }
+.drawings-story p { color: #3d4a43; font-size: 1.02rem; line-height: 1.85; margin: 0 0 1.1rem; }
+.drawings-story p:last-child { margin-top: 1.6rem; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--emerald); }
 .drawings { display: flex; gap: 2.5rem; align-items: flex-start; margin-top: 3rem; }
 .drawing { flex: var(--ratio) 1 0; min-width: 0; margin: 0; text-align: center; }
 .drawing-paper {

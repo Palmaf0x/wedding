@@ -111,6 +111,15 @@ window.WEDDING = {
   // Urielle's drawings, shown after the story. Click one to see it large.
   drawings: {
     intro: "Quand Urielle vivait à Toronto, elle dessinait des pages pour Christel et les lui envoyait. Les voici.",
+    // Christel's words about the drawings, shown below them. One string per paragraph.
+    story: [
+      "Durant notre processus, ces trois images ont fait partie de ces petites attentions qui rendaient nos moments encore plus beaux et donnaient une dimension particulière à notre histoire. À travers elles, Urielle savait transformer de simples illustrations en véritables messages d'amour, d'encouragement et de foi. Elles me rappellent cet amour qui me fortifiait dans les défis de mes études, de ma foi et de mon quotidien.",
+      "De la clé à molette qui m'encourageait à ne jamais abandonner en mécanique, au bécher qui me rappelait la patience et la persévérance en chimie, jusqu'à l'ordinateur qui faisait un clin d'œil à ma vocation, elle trouvait toujours une manière originale de me montrer qu'elle croyait en moi. Les mains enlacées, accompagnées des mots « Always with you », exprimaient son soutien, notre complicité et sa volonté de rester à mes côtés.",
+      "Ces illustrations évoquent aussi les battements de notre histoire, ses émotions, ses épreuves et ses joies, avec ce cœur qui rappelle que l'amour demeure au centre de tout. Les mots « The Lord has done » traduisent notre reconnaissance envers Dieu, l'auteur de cette belle rencontre.",
+      "Elles retracent également notre cheminement, depuis ce premier message échangé entre Ottawa et la région de Niagara, en passant par la distance, les prières, les rapprochements et les projets, jusqu'à cette alliance. La corde à trois fils symbolise justement notre conviction profonde : Jésus-Christ doit demeurer au centre de notre union, car, comme le rappelle Ecclésiaste 4:12, « la corde à trois fils ne se rompt pas facilement ».",
+      "Réunies, ces trois images racontent une seule et même histoire : celle d'un amour qui encourage, qui grandit dans la foi, qui reconnaît la grâce de Dieu et qui choisit de construire avec Lui. Aujourd'hui, elles nous rappellent combien Dieu a été présent à chaque étape de notre parcours.",
+      "Merci Jésus pour cette belle histoire !",
+    ],
     items: [
       { src: "assets/photos/dessin-notre-histoire.jpg", ratio: 0.774, alt: "Dessin : notre histoire, du premier message au mariage", caption: "Notre histoire" },
       { src: "assets/photos/dessin-ingenieur.jpg", ratio: 1.348, alt: "Dessin : la clé, le bécher et l'ordinateur de l'ingénieur Christel", caption: "Pour mon ingénieur" },

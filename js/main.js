@@ -138,6 +138,8 @@
 
     // Each drawing's flex-grow is its width/height ratio, so all three
     // end up the same height on one row whatever their shape.
+    drawingsStory: () => (W.drawings?.story || []).map((p) => `<p>${esc(p)}</p>`).join(""),
+
     drawings: () => {
       const items = W.drawings?.items || [];
       if (items.length) $("#dessins").hidden = false;
