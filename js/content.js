@@ -158,7 +158,6 @@ window.WEDDING = {
 
   faq: [
     { q: "Puis-je venir accompagné(e) ?", a: "[Votre invitation précise les personnes conviées. Contactez-nous en cas de doute.]" },
-    { q: "Les enfants sont-ils les bienvenus ?", a: "[Votre réponse ici.]" },
     { q: "Où dormir ?", a: "Des chambres sont réservables au Prodiges Hôtel auprès de Sandra (voir la rubrique Hébergement)." },
     { q: "J'ai des restrictions alimentaires", a: "Indiquez-les dans le formulaire RSVP, nous nous en occuperons." },
   ],
