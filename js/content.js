@@ -163,7 +163,12 @@ window.WEDDING = {
   ],
 
   registry: {
-    intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, voici comment faire.",
+    // One string per paragraph.
+    intro: [
+      "Votre présence à nos côtés est, avant tout, le plus beau des cadeaux.",
+      "Toutefois, si vous souhaitez témoigner votre affection à travers une attention particulière, nous avons préparé une petite liste de cadeaux pour vous inspirer.",
+      "Vous la trouverez en cliquant sur le lien ci-dessous. Merci de contribuer, à votre manière, à rendre cette belle aventure encore plus mémorable !",
+    ],
     // Shown as numbered steps above the button.
     steps: [
       "Ouvrez notre liste sur Amazon.ca et choisissez un cadeau.",
