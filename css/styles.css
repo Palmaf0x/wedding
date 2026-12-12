@@ -167,14 +167,14 @@ em { font-style: italic; color: var(--gold); }
 .chapter-text h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.25rem 0 1rem; }
 .chapter-text { padding-top: 1rem; }
 /* A second photo inside a chapter, framed in gold with its caption */
-.chapter-highlight { position: relative; width: min(19rem, 100%); margin: 2.25rem 0 1rem 0.9rem; }
-.highlight-frame { position: relative; display: block; }
-.highlight-frame::before {
-  content: ""; position: absolute; inset: -0.9rem 0.9rem 0.9rem -0.9rem; border: 1px solid var(--gold); pointer-events: none;
+.chapter-highlight { position: relative; width: min(19rem, 100%); margin: 2.25rem 0 1rem; }
+/* Gold frame around the photo, with an even gap (shared with .featured-frame) */
+.highlight-frame, .featured-frame {
+  display: block; padding: 0.7rem; border: 1px solid var(--gold); background: var(--white);
+  box-shadow: 0 24px 50px -28px rgba(10, 51, 38, 0.45);
 }
 .chapter-highlight img {
-  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%;
-  box-shadow: 0 24px 50px -28px rgba(10, 51, 38, 0.55);
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%;
 }
 .chapter-highlight figcaption {
   margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--emerald);
@@ -302,17 +302,9 @@ em { font-style: italic; color: var(--gold); }
 .gallery-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.5rem; margin-bottom: 3.5rem; }
 .gallery-featured:empty { display: none; }
 .featured-photo { margin: 0; text-align: center; }
-.featured-frame {
-  position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
-}
-.featured-frame::before { /* gold frame offset behind the photo */
-  content: ""; position: absolute; inset: 0.9rem -0.9rem -0.9rem 0.9rem; border: 1px solid var(--gold); pointer-events: none;
-}
-.featured-frame img {
-  position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
-  box-shadow: 0 24px 50px -28px rgba(10, 51, 38, 0.55); transition: transform 1.2s var(--ease);
-}
-.featured-frame:hover img { transform: translateY(-4px); }
+.featured-frame { width: 100%; cursor: zoom-in; transition: transform 1.2s var(--ease), box-shadow 1.2s var(--ease); }
+.featured-frame img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.featured-frame:hover { transform: translateY(-4px); box-shadow: 0 30px 55px -28px rgba(10, 51, 38, 0.5); }
 .featured-photo figcaption {
   margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 1.9rem); color: var(--emerald);
 }
